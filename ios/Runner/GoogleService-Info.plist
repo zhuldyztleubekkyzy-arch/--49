@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>23839609656-e33hcrgks07bmmd6gjt8030dcdbn392l.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.23839609656-e33hcrgks07bmmd6gjt8030dcdbn392l</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>23839609656-iidslal0cudfk3lto4p2f24eukimg4o9.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCJVc3-Qd84Zv31_kNhQgU1qdIvDtd32to</string>
+	<key>GCM_SENDER_ID</key>
+	<string>23839609656</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.doramaAlem</string>
+	<key>PROJECT_ID</key>
+	<string>dorama-alem</string>
+	<key>STORAGE_BUCKET</key>
+	<string>dorama-alem.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:23839609656:ios:2f52438e26835e13fd67cd</string>
+</dict>
+</plist>

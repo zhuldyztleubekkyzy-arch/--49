@@ -1,0 +1,71 @@
+name: Build
+
+# Каждый push / pull request: тесты, анализ, сборка APK и веб-версии.
+# Тег вида v2.0.0: то же самое + GitHub Release с APK для скачивания.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: '3.50.1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Ключи из GitHub Secrets
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+        run: |
+          jq -n --arg t "$TMDB_KEY" --arg g "$GEMINI_KEY" \
+            '{TMDB_KEY: $t, GEMINI_KEY: $g}' > secrets.json
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+      - name: Сборка APK
+        run: flutter build apk --release --dart-define-from-file=secrets.json
+
+      - name: Сборка веб-версии
+        run: flutter build web --release --dart-define-from-file=secrets.json
+
+      - name: Упаковка
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/dorama-alem.apk
+          (cd build/web && zip -qr ../../dist/dorama-alem-web.zip .)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dorama-alem
+          path: dist/
+
+      - name: GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/dorama-alem.apk
+            dist/dorama-alem-web.zip
+          generate_release_notes: true

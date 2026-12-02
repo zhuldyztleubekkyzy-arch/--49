@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// Dorama Alem — Firestore қауіпсіздік ережелері.
+// Firebase Console → Firestore Database → Rules бөліміне толығымен көшіріп, Publish басыңыз.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function role() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) ? me().role : 'none'; }
+    function isAdmin() { return role() == 'admin'; }
+    function isEditor() { return role() == 'editor' || role() == 'admin'; }
+
+    // ---------- Пайдаланушылар ----------
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Тіркелгенде тек 'viewer' рөлімен жасауға болады
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == 'viewer';
+
+      // Өз атын өзгерте алады, бірақ рөлін — жоқ. Рөлді тек әкімші өзгертеді.
+      allow update: if signedIn() && (
+                      (request.auth.uid == uid && request.resource.data.role == resource.data.role)
+                      || isAdmin());
+      allow delete: if isAdmin();
+
+      // Таңдаулы және қарау тарихы — тек иесіне
+      match /{sub}/{docId} {
+        allow read, write: if signedIn() && request.auth.uid == uid
+                           && (sub == 'favorites' || sub == 'history');
+      }
+    }
+
+    // ---------- Дорамалар (VK сілтемелері, пікірлер) ----------
+    match /shows/{tvId} {
+      allow read: if true;
+      allow write: if isEditor();
+
+      match /episodes/{episodeId} {
+        allow read: if true;
+        allow write: if isEditor();
+      }
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if signedIn()
+                      && request.resource.data.uid == request.auth.uid
+                      && request.resource.data.text is string
+                      && request.resource.data.text.size() > 0
+                      && request.resource.data.text.size() <= 1000
+                      && request.resource.data.rating is int
+                      && request.resource.data.rating >= 1
+                      && request.resource.data.rating <= 10;
+        allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+        allow update: if false;
+      }
+    }
+  }
+}
