@@ -7,6 +7,8 @@
 **Мир дорам в одном приложении** — Корея, Китай, Япония, Таиланд, Тайвань.
 Android · iPhone · веб (PWA) · қазақша / русский / English
 
+[Қазақша нұсқасы](README.kk.md)
+
 [![Build](https://github.com/zhuldyztleubekkyzy-arch/--49/actions/workflows/build.yml/badge.svg)](https://github.com/zhuldyztleubekkyzy-arch/--49/actions/workflows/build.yml)
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter)
 ![Firebase](https://img.shields.io/badge/Firebase-Spark-FFCA28?logo=firebase&logoColor=black)
