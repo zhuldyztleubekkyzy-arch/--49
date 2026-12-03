@@ -169,4 +169,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except urllib.error.HTTPError as e:
+        # GitHub Actions annotation: қате себебі run бетінде көрінеді
+        print(f"::error::HTTP {e.code} {e.url}: {e.read().decode(errors='replace')[:300]}")
+        raise SystemExit(1)
