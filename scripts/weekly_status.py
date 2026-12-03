@@ -169,6 +169,8 @@ def main() -> None:
     prompt = PROMPT_FILE.read_text(encoding="utf-8").replace(
         "{facts}", json.dumps(facts, ensure_ascii=False, indent=2))
     text, model = generate(prompt)
+    # Модель кейде мәтінді ```markdown блогына орайды — оны детерминистік түрде алып тастаймыз
+    text = "\n".join(line for line in text.splitlines() if not line.strip().startswith("```"))
     t2 = time.monotonic()
 
     REPORTS.mkdir(exist_ok=True)
