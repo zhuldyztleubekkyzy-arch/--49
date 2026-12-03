@@ -9,6 +9,8 @@
 | [`.github/workflows/weekly-status.yml`](../../.github/workflows/weekly-status.yml) | Кесте бойынша іске қосу (жұма, 15:00 Алматы) |
 | [`reports/`](../../reports) | Черновиктер (`status-ДАТА.md`) және олардың фактілері (`status-ДАТА.facts.json`) |
 | [`reports/verification-log.md`](../../reports/verification-log.md) | Тексеру журналы: модель не жазды, шын мәнінде қалай |
+| [`reports/v1-prompt/`](../../reports/v1-prompt) | Промпттың 1-нұсқасы және онымен жасалған черновиктер |
+| `ЛЗ13_Dorama_Alem_ИИ_ассистент.docx` | ЛЗ 13 бойынша толық есеп (Word) |
 
 ## Қалай пайдалану
 
