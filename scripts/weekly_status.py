@@ -45,7 +45,11 @@ def fetch_json(req: urllib.request.Request, timeout: int = 60) -> tuple[object, 
             headers = dict(r.headers)
             status = r.status
         if raw.strip():
-            return json.loads(raw), headers
+            try:
+                return json.loads(raw), headers
+            except json.JSONDecodeError:
+                raise RuntimeError(f"JSON емес жауап: HTTP {status} {req.full_url} "
+                                   f"{headers.get('Content-Type')}: {raw[:200]!r}") from None
         time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"бос жауап: HTTP {status} {req.full_url}")
 
