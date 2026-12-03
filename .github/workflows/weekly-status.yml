@@ -1,7 +1,8 @@
 name: Weekly status report
 
 # ЛЗ 13: апталық статус-есеп черновигі.
-# Сандарды scripts/weekly_status.py есептейді, мәтінді GitHub Models құрастырады.
+# Сандарды scripts/weekly_status.py есептейді, мәтінді ашық модель (Ollama, qwen2.5:7b)
+# тікелей runner-да құрастырады: тегін, деректер сыртқы AI-сервиске кетпейді.
 # Кесте: жұма 15:00 Алматы уақыты (UTC+5) = 10:00 UTC.
 # Қолмен: Actions → Weekly status report → Run workflow.
 on:
@@ -24,7 +25,6 @@ on:
 
 permissions:
   contents: write   # reports/ қалтасына коммит
-  models: read      # GitHub Models
   issues: read
   actions: read
 
@@ -36,9 +36,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Ollama және модель
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          sleep 5
+          ollama pull qwen2.5:7b
+
       - name: Есепті генерациялау
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OLLAMA_HOST: http://127.0.0.1:11434
+          OLLAMA_MODEL: qwen2.5:7b
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             # Бірінші іске қосу: екі өткен спринттің нақты деректері бойынша

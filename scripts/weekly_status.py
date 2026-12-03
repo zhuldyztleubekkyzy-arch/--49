@@ -8,8 +8,9 @@
     python scripts/weekly_status.py --since 2026-11-26 --until 2026-12-02
 
 Модель:
-    * GitHub Actions ішінде — GitHub Models (GITHUB_TOKEN, permissions: models: read);
-    * жергілікті — Ollama (OLLAMA_HOST орнатылса, мысалы http://localhost:11434).
+    * Ollama (OLLAMA_HOST орнатылса, мысалы http://localhost:11434) — негізгі жол,
+      GitHub Actions ішінде де Ollama runner-да іске қосылады;
+    * әйтпесе GitHub Models (GITHUB_TOKEN) — резервтік жол.
 Тек стандартты кітапхана қолданылады, pip install қажет емес.
 """
 from __future__ import annotations
