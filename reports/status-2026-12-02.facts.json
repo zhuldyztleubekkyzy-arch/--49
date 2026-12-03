@@ -1,0 +1,32 @@
+{
+  "period": "2026-11-26 — 2026-12-02",
+  "project": "Dorama Alem 2.0 (Flutter: Android, iOS, веб)",
+  "commits": 2,
+  "commit_messages": [
+    "Add Kazakh README: project overview, download and run guide",
+    "Publish Dorama Alem 2.0 source with full report and run guide"
+  ],
+  "authors": 1,
+  "files_changed": 145,
+  "lines_added": 11085,
+  "lines_deleted": 941,
+  "issues_opened": 0,
+  "issues_closed": 0,
+  "issues_open_total": 1,
+  "oldest_open_issue": {
+    "number": 1,
+    "title": "АЖ-49 Дорама әлем",
+    "age_days": 71,
+    "comments": 1
+  },
+  "prs_opened": 0,
+  "prs_merged": 0,
+  "releases": [
+    "v2.0.0"
+  ],
+  "ci_runs": 4,
+  "ci_success": 4,
+  "ci_failed": 0,
+  "milestone": null,
+  "risks_top": null
+}
