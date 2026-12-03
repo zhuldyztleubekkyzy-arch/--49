@@ -175,3 +175,6 @@ if __name__ == "__main__":
         # GitHub Actions annotation: қате себебі run бетінде көрінеді
         print(f"::error::HTTP {e.code} {e.url}: {e.read().decode(errors='replace')[:300]}")
         raise SystemExit(1)
+    except Exception as e:  # noqa: BLE001
+        print(f"::error::{type(e).__name__}: {str(e)[:300]}")
+        raise
