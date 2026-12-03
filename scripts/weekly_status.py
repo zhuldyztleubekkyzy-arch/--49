@@ -21,6 +21,7 @@ import os
 import pathlib
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "zhuldyztleubekkyzy-arch/--49")
@@ -36,9 +37,22 @@ OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b")
 
 
 # ---------------------------------------------------------------- GitHub API
+def fetch_json(req: urllib.request.Request, timeout: int = 60) -> tuple[object, dict]:
+    """JSON сұрауы: бос жауап келсе 3 рет қайталайды, қатеде URL-ді көрсетеді."""
+    for attempt in range(3):
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+            headers = dict(r.headers)
+            status = r.status
+        if raw.strip():
+            return json.loads(raw), headers
+        time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"бос жауап: HTTP {status} {req.full_url}")
+
+
 def gh(path: str, params: dict | None = None) -> list | dict:
     """GET сұрауы; тізімдер үшін барлық беттерді жинайды."""
-    query = "&".join(f"{k}={v}" for k, v in (params or {}).items())
+    query = urllib.parse.urlencode(params or {})
     url = f"{API}/repos/{REPO}{path}" + (f"?{query}" if query else "")
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "weekly-status-script"}
     if TOKEN:
@@ -46,9 +60,8 @@ def gh(path: str, params: dict | None = None) -> list | dict:
     out: list = []
     while url:
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.load(r)
-            link = r.headers.get("Link", "")
+        data, hdrs = fetch_json(req, 30)
+        link = hdrs.get("Link", "")
         if not isinstance(data, list):
             return data
         out.extend(data)
@@ -125,8 +138,7 @@ def generate(prompt: str) -> tuple[str, str]:
         body = {"model": OLLAMA_MODEL, "prompt": prompt, "stream": False, "options": {"temperature": 0.2}}
         req = urllib.request.Request(os.environ["OLLAMA_HOST"].rstrip("/") + "/api/generate",
                                      data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=600) as r:
-            return json.load(r)["response"], f"Ollama {OLLAMA_MODEL}"
+        return fetch_json(req, 600)[0]["response"], f"Ollama {OLLAMA_MODEL}"
     if not TOKEN:
         raise SystemExit("Модель жоқ: GITHUB_TOKEN (GitHub Models) немесе OLLAMA_HOST орнатыңыз")
     body = {"model": GH_MODEL, "temperature": 0.2,
@@ -135,8 +147,7 @@ def generate(prompt: str) -> tuple[str, str]:
                                  data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json",
                                           "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.load(r)["choices"][0]["message"]["content"], f"GitHub Models {GH_MODEL}"
+    return fetch_json(req, 120)[0]["choices"][0]["message"]["content"], f"GitHub Models {GH_MODEL}"
 
 
 # --------------------------------------------------------------------- main
