@@ -1,0 +1,44 @@
+{
+  "period": "2026-11-27 — 2026-12-03",
+  "project": "Dorama Alem 2.0 (Flutter: Android, iOS, веб)",
+  "commits": 14,
+  "commit_messages": [
+    "ЛЗ 13: fill time estimates in part 1",
+    "ЛЗ 13: verification log and Word report",
+    "Weekly status report draft",
+    "weekly-status: prompt v2 from verification log; keep v1 drafts",
+    "Weekly status report draft",
+    "weekly-status: run open model via Ollama on the runner",
+    "weekly-status: report non-JSON responses",
+    "weekly-status: retry empty API responses, encode query params",
+    "weekly-status: annotate any failure",
+    "weekly-status: show API errors as annotations",
+    "weekly-status: document manual run",
+    "ЛЗ 13: AI assistant for the weekly status report (script, prompt, workflow, team guide)",
+    "Add Kazakh README: project overview, download and run guide",
+    "Publish Dorama Alem 2.0 source with full report and run guide"
+  ],
+  "authors": 2,
+  "files_changed": 177,
+  "lines_added": 11802,
+  "lines_deleted": 968,
+  "issues_opened": 0,
+  "issues_closed": 0,
+  "issues_open_total": 1,
+  "oldest_open_issue": {
+    "number": 1,
+    "title": "АЖ-49 Дорама әлем",
+    "age_days": 72,
+    "comments": 1
+  },
+  "prs_opened": 0,
+  "prs_merged": 0,
+  "releases": [
+    "v2.0.0"
+  ],
+  "ci_runs": 13,
+  "ci_success": 13,
+  "ci_failed": 0,
+  "milestone": null,
+  "risks_top": null
+}
